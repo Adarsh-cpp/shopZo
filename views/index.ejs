@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="h-screen w-full">
+  <div id="main" class="bg-white">
+   
+    <div id="loginPage" class="min-h-screen w-[100vw]  flex flex-col justify-start items-center  ">
+      <div id="navbar" class=" h-[40px] md:h-[50px] w-full bg-black md:bg-[rgb(30,29,29)] text-[rgb(217,221,220)] text-3xl font-extrabold flex justify-center items-center cursor-pointer">
+        ShopZo
+      </div>
+     <div id="loginContainer" class="h-[95vh] md:h-[80vh] md:w-[80vw] w-full flex flex-col lg:flex-row md:mt-10 ">
+        <form action="/login" method="post" id="login" class="lg:w-1/2 w-full h-full bg-[rgb(30,29,29)] text-[rgb(217,221,220)] flex flex-col justify-center items-center gap-2  ">
+            <h1 class="md:text-[3vw] text-[5vw] font-extrabold cursor-pointer">Welcome Back!</h1>
+            <h3 class="md:text-[1.4vw] text-[3vw] cursor-pointer">To keep shopping with us, Please Login</h3>
+          <div class="inputSection flex flex-col items-center gap-10 w-full">
+            <input type="email" name="email" placeholder="Enter your Email" class="w-1/2 h-10 rounded-lg bg-[rgb(217,221,220)] px-5 mt-10 outline-none text-black" >
+            <input type="password" name="password" placeholder="Enter the Password" class="w-1/2 h-10 rounded-lg bg-[rgb(217,221,220)] px-5 outline-none text-black">
+          </div>
+          <div class="buttonSection w-full flex justify-center items-center">
+            <button class="w-[120px] h-[50px] bg-[rgb(217,221,220)] text-black hover:bg-white hover:text-[17px] transition-hover mt-4 md:mt-10 rounded-md flex justify-center items-center font-bold border-2 border-white ">LogIn 
+             </button>
+          </div>
+        </form>
+        <form action="/register" method="post" id="signup" class="lg:w-1/2 w-full h-full flex flex-col justify-center items-center gap-2 bg-[rgb(217,221,220)]  ">
+            <h1 class="md:text-[3vw] text-[5vw] font-extrabold text-[rgb(30,29,29)] cursor-pointer ">Create Account</h1>
+        
+          <div class="inputSection flex flex-col items-center lg:gap-8 gap-4 w-full">
+            <input type="text" name="fullname" placeholder="Enter your Name" class="w-1/2 h-10 rounded-lg bg-[rgb(215,219,219)] outline-black outline-[3px] outline-dashed px-5 lg:mt-10 mt-6 outline-none" >
+            <input type="email" name="email" placeholder="Enter your Email" class="w-1/2 h-10 rounded-lg bg-[rgb(215,219,219)] outline-black outline-[3px] outline-dashed px-5  outline-none" >
+            <input type="password" name="password" placeholder="Enter the Password" class="w-1/2 h-10 rounded-lg bg-[rgb(215,219,219)] outline-black outline-[3px] outline-dashed px-5 outline-none">
+          </div>
+          <div class="buttonSection w-full flex justify-center items-center">
+            <button class="w-[120px] h-[50px] bg-[rgb(30,29,29)] hover:bg-black text-white hover:text-[17px] transition-hover mt-4 md:mt-10 rounded-md flex justify-center items-center font-bold">SignUp</button>
+          </div>
+        </form>
+     </div>
+    </div>
+  </div>
+
+
+
+  <script src="https://cdn.lordicon.com/lordicon.js"></script>
+</body>
+</html>
