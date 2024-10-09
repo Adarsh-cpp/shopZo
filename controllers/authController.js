@@ -15,10 +15,10 @@ module.exports.registerUser = async (req,res) => {
     bcrypt.genSalt(10,(err,salt) => {
       if(err) return res.status(500).send(err.message);
       else{
-        bcrypt.hash(password,salt,(err,hash) => {
+        bcrypt.hash(password,salt, async(err,hash) => {
           if(err) return res.status(500).send(err.message);
           else{
-            let user = userModel.create({
+            let user = await userModel.create({
               fullname,
               email,
               password:hash
@@ -26,8 +26,7 @@ module.exports.registerUser = async (req,res) => {
   
             let token = generateToken(user);
             res.cookie("token",token);
-  
-            res.send(user);
+            res.redirect("/shop");
           }
         })
       }
@@ -44,17 +43,26 @@ module.exports.registerUser = async (req,res) => {
 module.exports.loginUser = async (req,res) => {
   let {email,password} = req.body;
 
-  let user = userModel.findOne({email});
-  if(!user) return res.status(404).send("Something went wrong!!!");
+  let user = await userModel.findOne({email});
+  if(!user){
+    res.redirect("/");
+  }
 
-  bcrypt.compare(password.user.password,(err,result) => {
+  bcrypt.compare(password,user.password,(err,result) => {
     if(result){
         let token = generateToken(user);
         res.cookie("token",token);
+        res.redirect("/shop");
     }
     else{
-        return res.status(404).send("Something went wrong!!!");
+      req.flash("error", "Something went wrong");
+      res.redirect("/");
     }
   })
+}
+
+module.exports.logoutUser = (req,res) => {
+  res.cookie("token","");
+  res.redirect("/");
 }
   

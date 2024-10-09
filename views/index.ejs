@@ -9,12 +9,18 @@
 <body class="h-screen w-full">
   <div id="main" class="bg-white">
    
+  <% if(error.length > 0){ %>
+   <div class="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-red-500">
+    <span class="inline-block my-1 text-white"><%= error %></span>
+  </div>
+  <% } %>
+
     <div id="loginPage" class="min-h-screen w-[100vw]  flex flex-col justify-start items-center  ">
       <div id="navbar" class=" h-[40px] md:h-[50px] w-full bg-black md:bg-[rgb(30,29,29)] text-[rgb(217,221,220)] text-3xl font-extrabold flex justify-center items-center cursor-pointer">
         ShopZo
       </div>
      <div id="loginContainer" class="h-[95vh] md:h-[80vh] md:w-[80vw] w-full flex flex-col lg:flex-row md:mt-10 ">
-        <form action="/login" method="post" id="login" class="lg:w-1/2 w-full h-full bg-[rgb(30,29,29)] text-[rgb(217,221,220)] flex flex-col justify-center items-center gap-2  ">
+        <form action="/user/login" method="post" id="login" class="lg:w-1/2 w-full h-full bg-[rgb(30,29,29)] text-[rgb(217,221,220)] flex flex-col justify-center items-center gap-2  ">
             <h1 class="md:text-[3vw] text-[5vw] font-extrabold cursor-pointer">Welcome Back!</h1>
             <h3 class="md:text-[1.4vw] text-[3vw] cursor-pointer">To keep shopping with us, Please Login</h3>
           <div class="inputSection flex flex-col items-center gap-10 w-full">
@@ -26,7 +32,7 @@
              </button>
           </div>
         </form>
-        <form action="/register" method="post" id="signup" class="lg:w-1/2 w-full h-full flex flex-col justify-center items-center gap-2 bg-[rgb(217,221,220)]  ">
+        <form action="/user/register" method="post" id="signup" class="lg:w-1/2 w-full h-full flex flex-col justify-center items-center gap-2 bg-[rgb(217,221,220)]  ">
             <h1 class="md:text-[3vw] text-[5vw] font-extrabold text-[rgb(30,29,29)] cursor-pointer ">Create Account</h1>
         
           <div class="inputSection flex flex-col items-center lg:gap-8 gap-4 w-full">
