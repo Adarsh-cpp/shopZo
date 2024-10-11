@@ -10,8 +10,11 @@ module.exports.registerUser = async (req,res) => {
       let {fullname, email, password} = req.body;
 
       let user = await userModel.findOne({email});
-      if(user) return res.status(501).send("User Already Exists");
-  
+      if(user){
+        req.flash("error","User already exists");
+        return res.redirect("/");
+      }
+    
     bcrypt.genSalt(10,(err,salt) => {
       if(err) return res.status(500).send(err.message);
       else{
@@ -23,7 +26,9 @@ module.exports.registerUser = async (req,res) => {
               email,
               password:hash
             })
-  
+           
+            req.session.isNewUser = true;  //To allow newly signed up user
+
             let token = generateToken(user);
             res.cookie("token",token);
             res.redirect("/shop");
@@ -45,9 +50,11 @@ module.exports.loginUser = async (req,res) => {
 
   let user = await userModel.findOne({email});
   if(!user){
-    res.redirect("/");
+   req.flash("error", "Something went wrong");
+   res.redirect("/");
   }
 
+  else{
   bcrypt.compare(password,user.password,(err,result) => {
     if(result){
         let token = generateToken(user);
@@ -60,9 +67,10 @@ module.exports.loginUser = async (req,res) => {
     }
   })
 }
+}
 
 module.exports.logoutUser = (req,res) => {
-  res.cookie("token","");
-  res.redirect("/");
+  res.cookie("token"," ");
+ return res.redirect("/");
 }
   

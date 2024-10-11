@@ -12,10 +12,10 @@
             <div id="navbar" class="w-full h-[15vw] sm:h-[3vw] bg-[rgb(30,29,29)] flex flex-col sm:flex-row justify-center sm:justify-between items-center">
                 <div id="logo" class="ml-10 text-2xl font-extrabold text-[rgb(217,221,220)] cursor-pointer">Shop</div>
                 <div id="links" class="flex gap-5 mr-10">
-                    <a href="#" class="text-white hover:text-gray-300">Home</a>
+                    <a href="/shop" class="text-white hover:text-gray-300">Home</a>
                     <a href="#" class="text-white hover:text-gray-300">Cart</a>
                     <a href="#" class="text-white hover:text-gray-300">Orders</a>
-                    <a href="#" class="text-red-600 hover:text-red-500">LogOut</a
+                    <a href="/user/logout" class="text-red-600 hover:text-red-500">LogOut</a
                 </div>
             </div>
         </div>
@@ -24,15 +24,16 @@
             <div id="rightBody" class="h-full w-[100%] flex flex-wrap gap-10 px-10 py-6 overflow-auto">
 
                 <!-- //Card Starts -->
+                <% products.forEach((product) => { %>
                 <div id="card" class="w-[250px] h-[300px]  rounded-lg overflow-hidden shadow-2xl">
-                    <div id="imageSection" class="h-[70%] w-full bg-red-950"><img src="https://www.pngmart.com/files/16/Water-Bottle-Flask-Transparent-PNG.png" class="object-fit h-full w-full "></div>
+                    <div id="imageSection" class="h-[70%] w-full bg-red-950"><img src="data:image/png;base64,<%= product.image.toString('base64') %>"class="object-cover h-full w-full "></div>
                     <div id="panel" class="w-full h-[30%] bg-yellow-900 flex">
                         <div id="leftPanel" class="h-full w-[80%]">
-                            <div id="topLeftPanel" class="h-1/2 w-full text-2xl flex justify-center items-center cursor-pointer">Water Bottle</div>
+                            <div id="topLeftPanel" class="h-1/2 w-full text-2xl flex justify-center items-center cursor-pointer"><%= product.name %></div>
                             <div id="bottomLeftPanel" class="h-1/2 w-full flex">
-                                <div id="price" class="h-full w-1/2 flex justify-end items-start text-xl cursor-pointer">Rs. 1200</div>
+                                <div id="price" class="h-full w-1/2 flex justify-end items-start text-xl cursor-pointer"><%= product.price %></div>
                                 <div id="discount" class="h-full w-1/2 flex justify-center pt-[3px] items-start text-xl font-thin  ">
-                                    <div id="discounticon" class="h-[25px] w-[50px] rounded-full  flex justify-center items-center font-bold text-sm bg-red-700 cursor-pointer ">-25%</div>
+                                    <div id="discounticon" class="h-[25px] w-[50px] rounded-full  flex justify-center items-center font-bold text-sm bg-red-700 cursor-pointer ">-<%= product.discount %></div>
                                 </div>
                             </div>
                         </div>
@@ -41,6 +42,7 @@
                         </div>
                     </div>
                 </div>
+           <% }) %>
                 <!-- //Card Ends -->
               
             </div>

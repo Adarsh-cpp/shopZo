@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+ <div id="main">
+ 
+    <!-- Product created successfully flash message -->
+    <% if(success.length > 0){ %>
+        <div class="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-blue-500 z-10">
+         <span class="inline-block my-1 text-white"><%= success %></span>
+       </div>
+       <% } %>
+
+
+    <div id="newProducts" class="w-full h-screen bg-[rgb(217,221,220)]">
+        <div id="navbar" class="w-full h-[15vw] sm:h-[3vw] bg-black flex flex-col sm:flex-row justify-center sm:justify-between items-center">
+            <div id="logo" class="ml-10 text-2xl font-extrabold text-[rgb(217,221,220)] cursor-pointer">Create Products</div>
+            
+    </div>
+    <div id="newProductBody" class="w-full h-[calc(100vh-3vw)] flex justify-center items-center bg-[rgb(217,221,220)]">
+        <form action="/product/create" method="post" autocomplete="off" enctype="multipart/form-data" class="h-screen sm:h-[600px] w-[100vw] sm:w-[80vw] md:w-[60vw] bg-[rgb(30,29,29)] text-[rgb(217,221,220)] py-2 px-10 sm:p-5 sm:rounded-lg">
+            <h2 class="text-3xl font-bold cursor-pointer">Product Details</h2>
+            <div class="flex items-center gap-6 mt-5"><h3 class="text-xl cursor-pointer">Product Image</h3> 
+                <input type="file" name="image" class="text-white font-bold"></input></div>
+            <input type="text" name="name" placeholder="Product Name" class="w-[190px] sm:w-[400px] h-[40px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black">
+            <div class="flex flex-col sm:flex-row sm:gap-[20px]">
+                <input type="text" name="price" placeholder="Product Price" class="h-[40px] w-[190px] mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black">
+                <input type="text" name="discount" placeholder="Discount Price" class=" h-[40px] w-[190px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black">
+            </div>
+
+            <h2 class="text-3xl font-bold mt-16 cursor-pointer">Panel Details</h2>
+            <div class="flex flex-col sm:flex-row sm:gap-[20px]">
+                <input type="text" name="bgColor" placeholder="Background Color" class="h-[40px] w-[190px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black">
+                <input type="text" name="PanelColor" placeholder="Panel Color" class=" h-[40px] w-[190px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black">
+            </div>
+            <input type="text" name="textColor" placeholder="Text Color" class="h-[40px] w-[190px] mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black">
+            <button class="h-[40px] w-[170px] bg-blue-600 block mt-10 font-bold hover:bg-blue-500 transition-hover">Create New Product</button>
+        </form>
+    </div>
+    </div>
+ </div>
+</body>
+</html>
