@@ -1,6 +1,5 @@
 const mongoose =  require("mongoose");
-const emailValidator = require("email-validator");
-const passwordValidator = require("password-validator");
+
 
 
 const userSchema = mongoose.Schema({
@@ -21,14 +20,14 @@ const userSchema = mongoose.Schema({
         required:true,
         minlength:8,
     },
-    cart:{
+    order:{
         type:Array,
         default:[]
     },
-   order:{
-    type:Array,
-    default:[]
-   },
+   cart:[{
+    type:mongoose.Schema.Types.ObjectId,
+    ref:"product"
+   }],
   contact:Number,
   picture:String
 })
