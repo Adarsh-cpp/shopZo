@@ -8,12 +8,21 @@
 </head>
 <body>
     <div id="main">
+
+ <!-- Product added to cart  flash message -->
+ <% if(success.length > 0){ %>
+    <div class="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-blue-500 z-10">
+     <span class="inline-block my-1 text-white"><%= success %></span>
+   </div>
+   <% } %>
+
+
         <div id="homePage" class="h-screen w-screen ">
             <div id="navbar" class="w-full h-[15vw] sm:h-[3vw] bg-[rgb(30,29,29)] flex flex-col sm:flex-row justify-center sm:justify-between items-center">
                 <div id="logo" class="ml-10 text-2xl font-extrabold text-[rgb(217,221,220)] cursor-pointer">Shop</div>
                 <div id="links" class="flex gap-5 mr-10">
                     <a href="/shop" class="text-white hover:text-gray-300">Home</a>
-                    <a href="#" class="text-white hover:text-gray-300">Cart</a>
+                    <a href="/cart" class="text-white hover:text-gray-300">Cart</a>
                     <a href="#" class="text-white hover:text-gray-300">Orders</a>
                     <a href="/user/logout" class="text-red-600 hover:text-red-500">LogOut</a
                 </div>
@@ -26,19 +35,19 @@
                 <!-- //Card Starts -->
                 <% products.forEach((product) => { %>
                 <div id="card" class="w-[250px] h-[300px]  rounded-lg overflow-hidden shadow-2xl">
-                    <div id="imageSection" class="h-[70%] w-full bg-red-950"><img src="data:image/png;base64,<%= product.image.toString('base64') %>"class="object-cover h-full w-full "></div>
-                    <div id="panel" class="w-full h-[30%] bg-yellow-900 flex">
+                    <div id="imageSection" class="h-[70%] w-full flex justify-center items-center bg-[<%= product.bgColor %>]"><img src="data:image/png;base64,<%= product.image.toString('base64') %>"class="object-contain h-[75%] w-[75%] "></div>
+                    <div id="panel" class="w-full h-[30%] bg-[<%= product.panelColor %>] text-[<%= product.textColor %>] flex">
                         <div id="leftPanel" class="h-full w-[80%]">
                             <div id="topLeftPanel" class="h-1/2 w-full text-2xl flex justify-center items-center cursor-pointer"><%= product.name %></div>
                             <div id="bottomLeftPanel" class="h-1/2 w-full flex">
-                                <div id="price" class="h-full w-1/2 flex justify-end items-start text-xl cursor-pointer"><%= product.price %></div>
+                                <div id="price" class="h-full w-1/2 flex justify-end items-start text-xl cursor-pointer">Rs. <%= product.price %></div>
                                 <div id="discount" class="h-full w-1/2 flex justify-center pt-[3px] items-start text-xl font-thin  ">
                                     <div id="discounticon" class="h-[25px] w-[50px] rounded-full  flex justify-center items-center font-bold text-sm bg-red-700 cursor-pointer ">-<%= product.discount %></div>
                                 </div>
                             </div>
                         </div>
                         <div id="rightPanel" class="flex justify-center items-center pr-[10px]">
-                            <a href="/addtocart/<%= product._id %>" id="add2cart" class="h-[40px] w-[40px] rounded-full flex justify-center items-center text-3xl font-extrabold bg-orange-200 cursor-pointer"">
+                            <a href="/addtocart/<%= product._id %>"  id="add2cart" class="h-[40px] w-[40px] rounded-full flex justify-center items-center text-3xl font-extrabold border border-black bg-[rgb(217,221,220)] cursor-pointer">
                                 <img src="../images/addtocart.png" alt="+" class="invert w-[25px] h-[25px]">
                               </a>
                         </div>

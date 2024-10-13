@@ -1,2 +1,23 @@
 adarshpattanayak2004@gmail.com
 kanha5555
+
+let arr = [1,2,3,4,5,6]
+let numberToAdd = 2;
+
+arr.forEach((e)=>{
+    if(e==numberToAdd) return e
+})
+
+
+let cart = ["pid1", "pid2", "pid3", "pid4", "pid5", "pid6"];
+let req.params.id = "pid2";
+
+cart.forEach((pid)=>{
+    if(pid==req.params.id) {
+        product.count++;
+    }
+    else{
+        user.cart.push(req.params.id);
+    }
+})
+

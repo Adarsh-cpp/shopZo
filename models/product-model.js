@@ -10,7 +10,11 @@ const productSchema = mongoose.Schema({
     },
     bgColor:String,
     panelColor:String,
-    textColor:String
+    textColor:String,
+    count:{
+        type:Number,
+        default:1
+    }
 })
 
 module.exports = mongoose.model("product", productSchema);
