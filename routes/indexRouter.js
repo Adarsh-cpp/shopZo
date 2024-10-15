@@ -17,69 +17,90 @@ router.get("/shop", isLoggedin, async(req,res) => {
 })
 
 
-router.get("/cart", isLoggedin, async(req,res) => {
-  let user = await userModel.findOne({email:req.user.email}).populate("cart");
-  console.log(user.cart);
-  res.render("cart",{products:user.cart});
-})
-
-
-// router.get("/addtocart/:productId",isLoggedin,async(req,res) => {
-//   let user = await userModel.findOne({email:req.user.email});
-//   user.cart.push(req.params.productId);
-//   await user.save();
-//   console.log(user.cart);
-//   req.flash("success","Product added to cart");
-//   res.redirect("/shop");
-// })
-
-router.get("/removefromcart/:productId", isLoggedin, async (req, res) => {
+router.get('/cart', isLoggedin, async (req, res) => {
   try {
-    // Find the user and remove the product from the cart array
-    let user = await userModel.findOneAndUpdate(
-      { email: req.user.email },  // Find the user by email
-      { $pull: { cart: req.params.productId } },  // Remove the product from the cart
-      { new: true }  // Return the updated document
-    );
-    req.flash("success", "Product removed from cart");
-    res.redirect("/cart");
-  } catch (err) {
-    console.error(err);
-    req.flash("error", "Something went wrong. Please try again.");
-    res.redirect("/cart");
+    const user = await userModel.findOne({ email: req.user.email }).populate('cart.productId'); // Populate product details
+    if (!user) {
+      return res.status(404).send('User not found');
+    }
+
+    res.render('cart', { products: user.cart || [] });
+  } catch (error) {
+    console.error('Error fetching cart:', error);
+    res.status(500).send('Server error');
+  }
+});
+
+router.post('/addtocart/:productId', isLoggedin, async (req, res) => {
+  const { productId } = req.params; 
+
+  try {
+    const user = await userModel.findOne({ email: req.user.email }); 
+    if (!user) {
+      return res.status(404).send('User not found');
+    }
+
+    const cartItem = user.cart.find(item => item.productId.equals(productId));
+    if (cartItem) {
+      cartItem.count += 1;
+    } else {
+      user.cart.push({ productId, count: 1 });
+    }
+
+    await user.save(); 
+    res.redirect('/shop'); 
+  } catch (error) {
+    console.error('Error adding product to cart:', error);
+    res.status(500).send('Server error');
   }
 });
 
 
-router.get("/addtocart/:productId",isLoggedin, async(req,res) => {
-  let user = await userModel.findOne({email:req.user.email});
-  let products = user.cart;
- 
+router.post('/removefromcart/:productId', isLoggedin, async (req, res) => {
+  const { productId } = req.params;
 
-  let repeatedId = null;
-
-  products.forEach ((id) => {
-    if(id === req.params.productId){
-     repeatedId = id;
-    }
-  });
-  
-  if(repeatedId === req.params.productId){
-    let index = products.indexOf(repeatedId);
-    let repeatedProductId = user.cart[index];
-   let repeatedProduct = await productModel.findOne({id:repeatedProductId});
-   repeatedProduct.count++
-    await repeatedProduct.save();
-    await user.save();
-    req.flash("success","Product added to cart");
-    return res.redirect("/shop");
+  try {
+      const user = await userModel.findOne({ email: req.user.email }); 
+      if (!user) {
+          return res.status(404).send('User not found');
+      }
+      user.cart = user.cart.filter(item => item.productId.toString() !== productId);
+      await user.save(); 
+      res.redirect('/cart'); 
+  } catch (error) {
+      console.error('Error removing product from cart:', error);
+      res.status(500).send('Server error');
   }
+});
 
-  user.cart.push(req.params.productId);
+router.post("/countincrement/:productId",isLoggedin, async(req,res) => {
+try{
+  let user = await userModel.findOne({email:req.user.email})
+  let product = user.cart.filter(item => item.productId.toString() === req.params.productId)
+  product[0].count += 1;
   await user.save();
-  req.flash("success","Product added to cart");
-  res.redirect("/shop");
+  res.redirect("/cart");
+}
+catch(error){
+  res.status(500).send("Server Error");
+}
 })
+
+
+router.post("/countdecrement/:productId",isLoggedin, async(req,res) => {
+  try{
+    let user = await userModel.findOne({email:req.user.email})
+    let product = user.cart.filter(item => item.productId.toString() === req.params.productId)
+    product[0].count -= 1;
+    await user.save();
+    res.redirect("/cart");
+  }
+  catch(error){
+    res.status(500).send("Server Error");
+  }
+  })
+  
+
 
 
 

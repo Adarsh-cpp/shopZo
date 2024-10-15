@@ -24,10 +24,20 @@ const userSchema = mongoose.Schema({
         type:Array,
         default:[]
     },
-   cart:[{
-    type:mongoose.Schema.Types.ObjectId,
-    ref:"product"
-   }],
+    cart: [{
+        productId: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: 'product', 
+          required: true
+        },
+        count: {
+          type: Number,
+          required: true,
+          default: 1,
+          min: 1,
+          max: 25
+        }
+      }],      
   contact:Number,
   picture:String
 })
