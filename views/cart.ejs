@@ -16,14 +16,14 @@
             <div id="links" class="flex gap-10 sm:mr-10 mt-5 sm:mt-0">
                 <a href="/shop" class="text-white hover:text-gray-300">Home</a>
                 <a href="/cart" class="text-white hover:text-gray-300">Cart</a>
-                <a href="#" class="text-white hover:text-gray-300">Orders</a>
+                <a href="/order" class="text-white hover:text-gray-300">Orders</a>
                 <a href="/" class="text-red-600 hover:text-red-500">LogOut</a
             </div>
         </div>
     </div>
      <div id="cartBody" class="h-[95vh] md:h-[80vh] md:w-[80vw] w-full   md:mt-10 flex flex-col xl:flex-row gap-0 md:gap-5 xl:gap-0">
         <div id="productSection" class="h-full w-full xl:w-1/2 bg-[rgb(30,29,29)] flex justify-center items-center">
-            <div id="cardContainer" class="h-full w-full sm:h-[95%] sm:w-[95%] flex flex-col gap-1 sm:gap-5 overflow-y-auto py-3 sm:py-0">
+            <div id="cardContainer" class="h-full w-full sm:h-[95%] sm:w-[95%] flex flex-col gap-1 sm:gap-3 overflow-y-auto py-3 sm:py-0">
 
                 <!-- Product Cards Start Here -->
                 <% products.forEach((product)=>{ %>
@@ -34,13 +34,13 @@
                     <form action="/countdecrement/<%= product.productId._id %>" method="post">
                         <button class="box h-[20px] w-[20px] border border-black hover:bg-[rgb(230,230,230)] transition-hover flex justify-center items-center">-</button>
                     </form>
-                        <div class="box h-[20px] w-[30px] border border-black hover:bg-[rgb(230,230,230)] transition-hover flex justify-center items-center"><%= product.count %></div>
+                        <div class="box h-[20px] w-[30px] border border-black  flex justify-center items-center"><%= product.count %></div>
                         <form action="/countincrement/<%= product.productId._id %>" method="post">
                         <button class="box h-[20px] w-[20px] border border-black hover:bg-[rgb(230,230,230)] transition-hover flex justify-center items-center">+</button>
                     </form>
                     </div>
-                    <div id="priceSection" class=" flex justify-center items-center text-[14px] sm:text-xl font-bold cursor-pointer">Rs <%= product.productId.price %></div>
-                    <div id="discountSection" class=" flex justify-center items-center text-[14px] sm:text-xl font-bold text-green-500 cursor-pointer">-Rs <%= product.productId.discount %></div>
+                    <div id="priceSection" class=" flex justify-center items-center text-[14px] sm:text-xl font-bold cursor-pointer">Rs <%= (product.count * product.productId.price) %></div>
+                    <div id="discountSection" class=" flex justify-center items-center text-[14px] sm:text-xl font-bold text-green-500 cursor-pointer">-Rs <%= (product.count * product.productId.discount) %></div>
                     <form action="/removefromcart/<%= product.productId._id %>" method="post">
                     <button  id="dltSection" class="h-[15px] w-[15px] sm:h-[30px] sm:w-[30px] bg-red-500 hover:bg-red-600 transition-hover absolute top-0 right-0 flex justify-center items-center cursor-pointer"><img src="../images/removefromcart.png" alt="X"></button>
                 </form>
@@ -55,9 +55,9 @@
             </div>
             <div id="calculation" class="h-[45%] w-[80%] mx-auto grid grid-cols-2 grid-rows-4">
                 <div class="box flex justify-center items-center text-[16px] sm:text-xl font-bold cursor-pointer">Total MRP :</div>
-                <div class="box  flex justify-center items-center cursor-pointer">Rs 2500</div>
+                <div class="box  flex justify-center items-center cursor-pointer">Rs <%= itemPrice  %></div>
                 <div class="box flex justify-center items-center text-[16px] sm:text-xl font-bold cursor-pointer">Discount on MRP :</div>
-                <div class="box  flex justify-center items-center cursor-pointer">Rs 500</div>
+                <div class="box  flex justify-center items-center cursor-pointer">Rs <%= itemDiscount  %></div>
                 <div class="box flex justify-center items-center text-[16px] sm:text-xl font-bold cursor-pointer">Platform Fee :</div>
                 <div class="box flex justify-center items-center cursor-pointer">Rs 40</div>
                 <div class="box  flex justify-center items-center text-[16px] sm:text-xl font-bold cursor-pointer">Shipping Fee :</div>
@@ -66,11 +66,11 @@
             <hr class="mt-5 w-[90%] mx-auto border border-black">
             <div id="total" class="h-[10%] w-[80%]  mx-auto grid grid-cols-2 grid-rows-1">
                 <div class="box  flex justify-center items-center text-[16px] sm:text-xl font-bold cursor-pointer">Total Amount :</div>
-                <div class="box  flex justify-center items-center font-bold text-green-500 cursor-pointer">Rs 1300</div>
-            </div>
-            <div class="buttonSection w-full flex justify-center items-center">
-                <button class="w-[120px] h-[50px] bg-[rgb(30,29,29)] hover:bg-black text-white hover:text-[17px] transition-hover mt-4 md:mt-10 rounded-md flex justify-center items-center font-bold">Place Order</button>
-              </div>
+                <div class="box  flex justify-center items-center font-bold text-xl text-green-500 cursor-pointer">Rs <%= totalPrice  %></div>
+            </div> 
+            <a href="/checkoutform" class="buttonSection w-full flex justify-center items-center">
+                <button class="w-[120px] h-[50px] bg-[rgb(30,29,29)] hover:bg-black text-white hover:text-[17px] transition-hover mt-4 md:mt-10 rounded-md flex justify-center items-center font-bold">Check Out</button>
+              </a>
         </div>
      </div>
      </div>

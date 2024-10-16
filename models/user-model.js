@@ -39,7 +39,16 @@ const userSchema = mongoose.Schema({
         }
       }],      
   contact:Number,
-  picture:String
+  picture:String,
+  state:String,
+  city:String,
+  address:String,
+  pinCode:{
+    type:Number,
+    required:true,
+    min:100000,
+    max:999999
+  }
 })
 
 module.exports = mongoose.model("user", userSchema);

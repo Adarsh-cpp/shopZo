@@ -19,12 +19,19 @@ router.get("/shop", isLoggedin, async(req,res) => {
 
 router.get('/cart', isLoggedin, async (req, res) => {
   try {
-    const user = await userModel.findOne({ email: req.user.email }).populate('cart.productId'); // Populate product details
+    const user = await userModel.findOne({ email: req.user.email }).populate('cart.productId');
     if (!user) {
       return res.status(404).send('User not found');
     }
-
-    res.render('cart', { products: user.cart || [] });
+   let totalPrice = 40;
+   let itemPrice = 0;
+   let itemDiscount = 0;
+    for(let i = 0; i < user.cart.length; i++){
+        itemPrice = itemPrice + ((user.cart[i].productId.price) * user.cart[i].count);
+        itemDiscount = itemDiscount + ((user.cart[i].productId.discount) * user.cart[i].count);
+  }
+  totalPrice = totalPrice + (itemPrice - itemDiscount);
+    res.render('cart', { products: user.cart, itemPrice:itemPrice, itemDiscount:itemDiscount, totalPrice:totalPrice || [] });
   } catch (error) {
     console.error('Error fetching cart:', error);
     res.status(500).send('Server error');
@@ -100,7 +107,13 @@ router.post("/countdecrement/:productId",isLoggedin, async(req,res) => {
   }
   })
   
+router.get("/order",(req,res) => {
+  res.render("order");
+})
 
+router.get("/checkoutform",isLoggedin, async(req,res) => {
+  res.render("checkoutForm");
+  })
 
 
 
