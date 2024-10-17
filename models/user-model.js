@@ -39,13 +39,15 @@ const userSchema = mongoose.Schema({
         }
       }],      
   contact:Number,
+  altcontact:Number,
   picture:String,
+  country:String,
   state:String,
   city:String,
   address:String,
-  pinCode:{
+  landmark:String,
+  pincode:{
     type:Number,
-    required:true,
     min:100000,
     max:999999
   }

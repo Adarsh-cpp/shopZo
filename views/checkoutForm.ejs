@@ -1,11 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
-    <h1>Checkout Form</h1>
+ <div id="main">
+    <div id="checkoutFormPage" class="w-full h-screen bg-[rgb(217,221,220)] md:overflow-hidden ">
+        <div id="navbar" class="w-full h-[15vw] sm:h-[3vw] bg-black flex flex-row justify-center justify-between items-center">
+            <div id="logo" class="ml-10 text-2xl font-extrabold text-[rgb(217,221,220)] cursor-pointer">Checkout</div>
+            <div><a href="/cart" class="text-[rgb(217,221,220)] mr-10">Back to Cart</a></div>     
+    </div>
+    <div id="checkoutformBody" class="w-full min-h-screen sm:h-[calc(100vh-3vw)] flex justify-center items-center bg-white">
+        <form action="" class="h-full sm:h-[580px] w-[100vw]  md:w-[900px]  text-[rgb(217,221,220)]  sm:rounded-lg flex flex-col md:flex-row  justify-start items-center">
+         <div id="first" class="w-full sm:w-[70%] h-full bg-[rgb(29,29,29)] py-2 px-10 sm:p-5">
+            <h1 class="cursor-pointer">* Please Fill the details to place the order</h1>
+            <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center mt-10"><span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">Full Name :</span> <input type="text" name="fullname" placeholder="Full Name" class="w-[190px] md:w-[300px]  h-[30px] md:h-[40px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
+                  <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center"><span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">Contact No :</span><input type="number" name="contact" placeholder="contact Number" class=" h-[30px] md:h-[40px] w-[190px] md:w-[300px] mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
+                  <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center"><span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">Alternate no :</span><input type="number" name="altcontact" placeholder="Alternate Contact Number" class="  h-[30px] md:h-[40px] w-[190px] md:w-[300px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
+                  <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center"><span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">country :</span><input type="text" name="country" placeholder="Country" class="  h-[30px] md:h-[40px] w-[190px] md:w-[300px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
+             
+              <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center">   <span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">State :</span><input type="text" name="state" placeholder="State" class=" h-[30px] md:h-[40px] w-[190px] md:w-[300px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
+               <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center">  <span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">City :</span><input type="text" name="city" placeholder="Town/City" class="  h-[30px] md:h-[40px] w-[190px] md:w-[300px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
+            <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center"> <span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">Address :</span><input type="text" name="address" placeholder="Address" class=" h-[30px] md:h-[40px] w-[190px] md:w-[300px] mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
+            <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center"> <span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">Landmark :</span><input type="text" name="landmark" placeholder="Landmark" class=" h-[30px] md:h-[40px] w-[190px] md:w-[300px] mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
+            <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center"> <span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">Pin Code :</span><input type="number" name="pincode" placeholder="Pin Code" class=" h-[30px] md:h-[40px] w-[190px] md:w-[300px] mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
+         </div>
+         <div id="second" class="w-full md:w-[30%] h-[80vh] sm:h-full bg-[rgb(217,221,220)] p-2 sm:p-2 flex flex-col sm:flex-row md:flex-col  ">
+          <div class="w-full flex ">
+        
+            <div id="paymentContainer" class="w-1/2 sm:w-full  flex flex-col gap-2 mt-5">
+                <div class="w-full flex justify-center"> <h1 class="text-[rgb(29,29,29)] text-xl font-bold">Payment Method</h1></div>
+               <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md"><input type="radio" name="payment" value="creditdebit"><span class="ml-2 font-bold">Credit/Debit/ATM Card</span></div>
+               <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md"><input type="radio" name="payment" value="netbanking"><span class="ml-2 font-bold">Net Banking</span></div>
+               <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md"><input type="radio" name="payment" value="upi"><span class="ml-2 font-bold">UPI</span></div>
+               <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md"><input type="radio" name="payment" value="cod"><span class="ml-2 font-bold">Cash On Delivery</span></div>
+               <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md"><input type="radio" name="payment" value="wallet"><span class="ml-2 font-bold">Wallets</span></div>
+            </div>
+          </div>
+         <hr class="border border-[rgb(29,29,29)] mt-5">
+         <div class="w-full h-[50%] relative ">
+            <div id="paymentDetails" class="w-1/2 md:w-full h-full">
+                <div id="creditdebit" class="absoluteDiv h-full w-1/2 sm:w-full py-2 absolute hidden">
+                    <h2 class="cursor-pointer text-[rgb(29,29,29)]">Account Number :</h2>
+                    <input type="text" placeholder="XXXX XXXX XXXX XXXX" class="w-full h-[40px] bg-[rgb(29,29,29)] rounded-md px-2 mt-1">
+                    <div class="flex w-full h-[50px] items-center justify-between">
+                       <div class="mt-5 w-[49%]"> <h2 class="cursor-pointer text-[rgb(29,29,29)]">Valid Thru :</h2>
+                        <input type="text" placeholder="MM/YY" class="w-full h-[40px] bg-[rgb(29,29,29)] rounded-md px-2 mt-1"></div>
+                       <div class="mt-5 w-[49%]"> <h2 class="cursor-pointer text-[rgb(29,29,29)]">CVV :</h2>
+                        <input type="text" placeholder="CVV" class="w-full h-[40px] bg-[rgb(29,29,29)] rounded-md px-2 mt-1"></div>
+                    </div>
+                </div>
+                <div id="netbanking" class="absoluteDiv h-full w-1/2 sm:w-full flex flex-col gap-2 py-2 absolute hidden">
+                    <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md mt-2"><input type="radio" name="netbanks"><span class="ml-2 font-bold cursor-pointer">HDFC Bank</span></div>
+                    <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md mt-2"><input type="radio" name="netbanks"><span class="ml-2 font-bold cursor-pointer">ICICI Bank</span></div>
+                    <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md mt-2"><input type="radio" name="netbanks"><span class="ml-2 font-bold cursor-pointer">State bank of India</span></div>
+                </div>
+                <div id="upi" class="absoluteDiv h-full w-1/2 sm:w-full flex flex-col gap-2 py-2 absolute hidden">
+                    <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md mt-2"><input type="radio" name="upi"><span class="ml-2 font-bold cursor-pointer">Google Pay</span></div>
+                    <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md mt-2"><input type="radio" name="upi"><span class="ml-2 font-bold cursor-pointer">Phonepe</span></div>
+                    <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md mt-2"><input type="radio" name="upi"><span class="ml-2 font-bold cursor-pointer">Paytm</span></div>
+                </div>
+                <div id="cod" class="absoluteDiv h-full w-1/2 sm:w-full py-2 absolute hidden">
+                    <h2 class="text-[rgb(29,29,29)] cursor-pointer">Due to handling costs, a nominal fee of &#x20B9 7 will be charged</h2>
+                </div>
+                <div id="wallet" class="absoluteDiv h-full w-1/2 sm:w-full py-2 flex flex-col gap-2 absolute hidden ">
+                    <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md mt-2"><input type="radio" name="wallet"><span class="ml-2 font-bold cursor-pointer">Google Pay Wallet</span></div>
+                    <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md mt-2"><input type="radio" name="wallet"><span class="ml-2 font-bold cursor-pointer">Phonepe Wallet</span></div>
+                    <div class="payment h-[40px] bg-[rgb(29,29,29)] flex items-center px-2 rounded-md mt-2"><input type="radio" name="wallet"><span class="ml-2 font-bold cursor-pointer">Paytm Wallet</span></div>
+                </div>
+             </div>
+             <div class="buttonSection w-full flex justify-center items-center absolute bottom-[0px]">
+                <button class="w-[120px] h-[50px] bg-[rgb(30,29,29)] hover:bg-black text-white hover:text-[17px] transition-hover mt-4  rounded-md flex justify-center items-center font-bold">Place Order</button>
+              </div>
+         </div>
+
+         </div>
+        </form>
+    </div>
+    </div>
+ </div>
+
+
+ <script src="../javascripts/checkoutScript.js"></script>
 </body>
 </html>

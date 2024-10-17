@@ -98,9 +98,13 @@ router.post("/countdecrement/:productId",isLoggedin, async(req,res) => {
   try{
     let user = await userModel.findOne({email:req.user.email})
     let product = user.cart.filter(item => item.productId.toString() === req.params.productId)
-    product[0].count -= 1;
+    if(product[0].count > 0 ){
+    product[0].count -= 1; 
     await user.save();
     res.redirect("/cart");
+    }else{
+      console.log("can not decrement any more");  
+    }
   }
   catch(error){
     res.status(500).send("Server Error");
