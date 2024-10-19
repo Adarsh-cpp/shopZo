@@ -4,8 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
+<body class="flex flex-col items-start">
     <h1>All the Ordered Items are present here</h1>
+ 
+
+    <% products.forEach((product) => { %>
+    <div id="card" class="h-[300px] w-[200px] flex flex-col bg-red-700 mt-16 ml-16">
+        <div id="image" class="w-full h-[200px]"><img src="" alt=""></div>
+        <div id="bottom" class="flex flex-col w-full h-[200px]">
+            <div id="name" class="w-full h-[33%]"><%= product.name %></div>
+            <div id="price" class="w-full h-[33%]"><%= product.price %></div>
+            <div id="discount" class="w-full h-[33%]"><%= product.discount %></div>
+        </div>
+       
+
+    </div>
+<% }) %>
 </body>
 </html>

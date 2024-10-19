@@ -9,3 +9,17 @@ for(let i = 1; i <= user.cart.length; i++){
     let discount = (user.cart[i].productId.discount) * user.cart[i].count;
     let totalPrice = totalPrice + (price - discount);
 }
+
+
+
+
+ let user = await userModel.findOne({email: req.user.email});
+  if(!user){
+    req.flash("error","User not found");
+    return res.redirect("/");
+  }
+
+ let productIds = req.params.productIdString.split(",");
+ for(let i = 0; i < productIds.length; i++){
+  user.order.push(productIds[i]);
+ }

@@ -20,10 +20,10 @@ const userSchema = mongoose.Schema({
         required:true,
         minlength:8,
     },
-    order:{
-        type:Array,
-        default:[]
-    },
+    order:[{
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'product', 
+    }],
     cart: [{
         productId: {
           type: mongoose.Schema.Types.ObjectId,

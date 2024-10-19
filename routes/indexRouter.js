@@ -26,12 +26,17 @@ router.get('/cart', isLoggedin, async (req, res) => {
    let totalPrice = 40;
    let itemPrice = 0;
    let itemDiscount = 0;
+   let productIds = [];
+
     for(let i = 0; i < user.cart.length; i++){
         itemPrice = itemPrice + ((user.cart[i].productId.price) * user.cart[i].count);
         itemDiscount = itemDiscount + ((user.cart[i].productId.discount) * user.cart[i].count);
+        productIds.push(user.cart[i].productId._id);
+
   }
   totalPrice = totalPrice + (itemPrice - itemDiscount);
-    res.render('cart', { products: user.cart, itemPrice:itemPrice, itemDiscount:itemDiscount, totalPrice:totalPrice || [] });
+ let idString = productIds.length > 0 ? productIds.join(',') : '';
+    res.render('cart', { products: user.cart, itemPrice:itemPrice, itemDiscount:itemDiscount, totalPrice:totalPrice, idString:idString || [] });
   } catch (error) {
     console.error('Error fetching cart:', error);
     res.status(500).send('Server error');
@@ -111,12 +116,35 @@ router.post("/countdecrement/:productId",isLoggedin, async(req,res) => {
   }
   })
   
-router.get("/order",(req,res) => {
-  res.render("order");
+router.get("/order", isLoggedin, async(req,res) => {
+  let user = await userModel.findOne({email: req.user.email});
+  let products = [];
+  for(let i = 0; i < user.order.length; i++){
+  let product = await productModel.findById(user.order[i]);
+  products.push(product);
+  }
+  res.render("order",{products: products});
 })
 
-router.get("/checkoutform",isLoggedin, async(req,res) => {
-  res.render("checkoutForm");
+router.get("/checkoutform/:productIds", isLoggedin, async(req,res) => {
+ let productIdString = req.params.productIds
+  res.render("checkoutForm",{productIdString:productIdString});
+  })
+
+router.get("/orderconfirmed/:productIdString", isLoggedin, async(req,res) => {
+  const user = await userModel.findOne({email: req.user.email});
+  if(!user){
+    req.flash("error","User not found");
+    return res.redirect("/");
+  }
+
+ let productIds = req.params.productIdString.split(",");
+ for(let i = 0; i < productIds.length; i++){
+  user.order.push(productIds[i]);
+  await user.save();
+ }
+console.log(user);
+    res.render("orderConfirmed");
   })
 
 
