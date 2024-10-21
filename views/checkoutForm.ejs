@@ -14,7 +14,7 @@
             <div><a href="/cart" class="text-[rgb(217,221,220)] mr-10">Back to Cart</a></div>     
     </div>
     <div id="checkoutformBody" class="w-full min-h-screen sm:h-[calc(100vh-3vw)] flex justify-center items-center bg-white">
-        <form action="" class="h-full sm:h-[580px] w-[100vw]  md:w-[900px]  text-[rgb(217,221,220)]  sm:rounded-lg flex flex-col md:flex-row  justify-start items-center">
+        <form action="/orderconfirmed/<%= productIdString %>" method="get" class="h-full sm:h-[580px] w-[100vw]  md:w-[900px]  text-[rgb(217,221,220)]  sm:rounded-lg flex flex-col md:flex-row  justify-start items-center">
          <div id="first" class="w-full sm:w-[70%] h-full bg-[rgb(29,29,29)] py-2 px-10 sm:p-5">
             <h1 class="cursor-pointer">* Please Fill the details to place the order</h1>
             <div class=" w-[330px] md:w-[480px] h-[50px] flex justify-between items-center mt-10"><span class="text-[rgb(217,221,220)] md:text-xl font-bold cursor-pointer">Full Name :</span> <input type="text" name="fullname" placeholder="Full Name" class="w-[190px] md:w-[300px]  h-[30px] md:h-[40px]  mt-5  outline-none rounded-lg px-6  bg-[rgb(217,221,220)] text-black ml-5"></div>
@@ -73,7 +73,7 @@
                 </div>
              </div>
              <div class="buttonSection w-full flex justify-center items-center absolute bottom-[0px]">
-                <a href="/orderconfirmed/<%= productIdString %>" class="w-[120px] h-[50px] bg-[rgb(30,29,29)] hover:bg-black text-white hover:text-[17px] transition-hover mt-4  rounded-md flex justify-center items-center font-bold">Place Order</a>
+                <button class="w-[120px] h-[50px] bg-[rgb(30,29,29)] hover:bg-black text-white hover:text-[17px] transition-hover mt-4  rounded-md flex justify-center items-center font-bold">Place Order</button>
               </div>
          </div>
 
