@@ -116,36 +116,101 @@ router.post("/countdecrement/:productId",isLoggedin, async(req,res) => {
   }
   })
   
-router.get("/order", isLoggedin, async(req,res) => {
-  let user = await userModel.findOne({email: req.user.email});
-  let products = [];
-  for(let i = 0; i < user.order.length; i++){
-  let product = await productModel.findById(user.order[i]);
-  products.push(product);
-  }
-  res.render("order",{products: products});
-})
+  router.get("/order", isLoggedin, async (req, res) => {
+    try {
+      // Fetch the user based on their email
+      let user = await userModel.findOne({ email: req.user.email }).populate('order.productId');  // Populate productId for easier access
+  
+      if (!user) {
+        req.flash("error", "User not found");
+        return res.redirect("/");
+      }
+  
+      // Extract the orders array from the user
+      // console.log(user.order)
+      let orders = user.order;  // This includes both the product and order details
+  
+      // Create an array of objects containing both product and order details
+      let orderDetails = [];
+      for (let i = 0; i < orders.length; i++) {
+        let product = await productModel.findById(orders[i].productId);  // Get product details by productId
+        
+        // Construct the order details object containing both product and order information
+        if(product !== null){
+          orderDetails.push({
+            product: product,  // Product details like name, price, etc.
+            orderInfo: {
+              name: orders[i].name,
+              contact: orders[i].contact,
+              altcontact: orders[i].altcontact,
+              country: orders[i].country,
+              state: orders[i].state,
+              city: orders[i].city,
+              address: orders[i].address,
+              landmark: orders[i].landmark,
+              pincode: orders[i].pincode
+            }
+          });
+        }
+      }
+      // Render the order page and pass both product and order information
+      res.render("order", { orderDetails: orderDetails });
+    } catch (err) {
+      console.error(err);
+      req.flash("error", "Something went wrong while fetching your orders.");
+      res.redirect("/");
+    }
+  });
+  
 
 router.get("/checkoutform/:productIds", isLoggedin, async(req,res) => {
- let productIdString = req.params.productIds
+ let productIdString = req.params.productIds;
+
   res.render("checkoutForm",{productIdString:productIdString});
   })
 
-router.get("/orderconfirmed/:productIdString", isLoggedin, async(req,res) => {
-  const user = await userModel.findOne({email: req.user.email});
-  if(!user){
-    req.flash("error","User not found");
-    return res.redirect("/");
-  }
-
- let productIds = req.params.productIdString.split(",");
- for(let i = 0; i < productIds.length; i++){
-  user.order.push(productIds[i]);
-  await user.save();
- }
-console.log(user);
-    res.render("orderConfirmed");
-  })
+  router.post("/orderconfirmed/:productIdString", isLoggedin, async (req, res) => {
+    try {
+      // Extract the user details from req.body
+      let { name, contact, altcontact, country, state, city, address, landmark, pincode } = req.body;
+  
+      // Find the user by their email (assuming req.user contains logged in user's details)
+      const user = await userModel.findOne({ email: req.user.email });
+      if (!user) {
+        req.flash("error", "User not found");
+        return res.redirect("/");
+      }
+  
+      // Extract the product IDs from the URL param and convert to array
+      let productIds = req.params.productIdString.split(",");
+  
+      // Add the order details for each product (you can also add product info here if needed)
+      productIds.forEach(productId => {
+        user.order.push({
+          productId: productId,
+          name: name,
+          contact: contact,
+          altcontact: altcontact,
+          country: country,
+          state: state,
+          city: city,
+          address: address,
+          landmark: landmark,
+          pincode: pincode
+        });
+      });
+  
+      // Save the user with the new order data
+      await user.save();
+  
+      // Redirect to the order confirmed page
+      res.render("orderConfirmed");  // You can add a success message here
+    } catch (err) {
+      console.error(err);
+      req.flash("error", "Something went wrong");
+      res.redirect("/");
+    }
+  });
 
 
 

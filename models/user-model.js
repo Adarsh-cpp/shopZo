@@ -21,8 +21,24 @@ const userSchema = mongoose.Schema({
         minlength:8,
     },
     order:[{
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'product', 
+      productId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'product', 
+        
+      },
+      name:String,
+      contact:Number,
+     altcontact:Number,
+     country:String,
+     state:String,
+     city:String,
+     address:String,
+     landmark:String,
+     pincode:{
+       type:Number,
+       min:100000,
+       max:999999
+     }
     }],
     cart: [{
         productId: {
@@ -38,19 +54,9 @@ const userSchema = mongoose.Schema({
           max: 25
         }
       }],      
-  contact:Number,
-  altcontact:Number,
+  
   picture:String,
-  country:String,
-  state:String,
-  city:String,
-  address:String,
-  landmark:String,
-  pincode:{
-    type:Number,
-    min:100000,
-    max:999999
-  }
+ 
 })
 
 module.exports = mongoose.model("user", userSchema);
